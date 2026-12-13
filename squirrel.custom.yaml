@@ -1,0 +1,9 @@
+# macOS 鼠须管自定义补丁
+patch:
+  # 候选框排列方式：stacked 为竖排，linear 为横排（当前已默认设为 stacked 经典竖排）
+  "style/candidate_list_layout": stacked
+
+  # 行内预编辑：true 为将预编辑拼音字符内嵌到应用软件输入框光标处
+  "style/inline_preedit": true
+  # "style/inline_preedit": false # 如需恢复独立悬浮提示窗（编码显示在候选栏上方），可取消此行注释
+

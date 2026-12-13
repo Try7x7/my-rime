@@ -1,0 +1,43 @@
+# Rime 编译缓存与二进制产物
+build/
+*.bin
+*.prism.bin
+*.table.bin
+*.reverse.bin
+dist/
+
+# 用户私有词库与输入历史（LevelDB / 隐私数据，严禁提交）
+*.userdb/
+*.userdb.kct
+*.userdb.txt
+*.ldb
+sync/
+
+# 机器特定安装配置与本地运行状态
+installation.yaml
+user.yaml
+
+# 个人敏感私有词库（脱敏隔离）
+*private*
+*.local.txt
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# 临时与日志文件
+*.log
+*.tmp
+
+# 环境变量与密钥凭据（防止误提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

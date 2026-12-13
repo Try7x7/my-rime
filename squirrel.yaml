@@ -1,0 +1,112 @@
+# Squirrel settings (macOS 鼠须管前端配置)
+# encoding: utf-8
+#
+# 与 Windows 端 weasel.yaml 保持一致的交互与视觉体验：
+# - 竖排候选词列表 (candidate_list_layout: stacked)
+# - 开启行内预编辑 (inline_preedit: true)
+# - 精简无用皮肤，仅保留默认主题与 macOS 原生系统配色
+
+config_version: '2026-01-31'
+
+# 键盘布局: last (上次使用的英文键盘布局) | default (ABC)
+keyboard_layout: last
+chord_duration: 0.1
+show_notifications_when: appropriate
+
+# 针对特定 macOS 应用的选项（取消注释即可在该应用中默认切换为英文模式）
+app_options:
+  # com.apple.Spotlight:
+  #   ascii_mode: true
+  # com.apple.Terminal:
+  #   ascii_mode: true
+  # com.googlecode.iterm2:
+  #   ascii_mode: true
+  # com.microsoft.VSCode:
+  #   ascii_mode: true
+  # com.apple.dt.Xcode:
+  #   ascii_mode: true
+  # com.runningwithcrayons.Alfred:
+  #   ascii_mode: true
+  # com.raycast.macos:
+  #   ascii_mode: true
+
+style:
+  # 选择皮肤，亮色与暗色主题（与 Windows 端保持同款主题）
+  color_scheme: purity_of_form_custom
+  color_scheme_dark: purity_of_form_custom
+
+  # 候选框与文字排列方式（对应 Windows 的 horizontal: false 竖排）
+  candidate_list_layout: stacked  # stacked (竖排) | linear (横排)
+  text_orientation: horizontal    # horizontal (横排文字) | vertical (竖排文字)
+
+  # 拼音是否内嵌显示在键入光标位置（对应 Windows 的 inline_preedit: true）
+  inline_preedit: true            # true (行内预编辑) | false (独立悬浮窗显示编码)
+  inline_candidate: false
+
+  memorize_size: true
+  mutual_exclusive: false
+  translucency: false
+  show_paging: false
+  corner_radius: 7
+  hilited_corner_radius: 6
+  border_height: -2
+  border_width: -2
+  line_spacing: 5
+  spacing: 8
+  shadow_size: 0
+
+  # 候选项格式化
+  candidate_format: '[label]. [candidate] [comment]'
+
+  # macOS 字体设定
+  # 注：若显式指定 PingFangSC-Regular 会导致 🈶🈚️🉑🈲🉐 等 Emoji 失去彩色效果，
+  # 设置西文字体 Avenir 或留空，macOS CoreText 会自动回退调用原生苹方与彩色 Apple Color Emoji
+  font_face: 'Avenir'
+  font_point: 16
+  label_font_face: 'Avenir'
+  label_font_point: 13
+  comment_font_face: 'Avenir'
+  comment_font_point: 14
+
+preset_color_schemes:
+  purity_of_form_custom:
+    name: "純粹的形式／Purity of Form Custom"
+    author: 雨過之後、佛振
+    font_face: ""                   # 留空以自动调用 macOS 原生苹方与 Apple Color Emoji
+    font_point: 16
+    label_font_face: "Helvetica"
+    label_font_point: 13
+    comment_font_face: "Helvetica"
+    comment_font_point: 14
+    # 注：不在皮肤内硬编码 candidate_list_layout 与 inline_preedit，
+    # 使其继承上方 style 的设定，从而确保 squirrel.custom.yaml 的补丁能正常生效
+    # candidate_list_layout: stacked
+    # text_orientation: horizontal
+    # inline_preedit: true
+    inline_candidate: false
+    translucency: false
+    mutual_exclusive: false
+    border_height: 0
+    border_width: 0
+    corner_radius: 8
+    hilited_corner_radius: 6
+    surrounding_extra_expansion: 0
+    shadow_size: 0
+    line_spacing: 5
+    base_offset: 0
+    alpha: 1
+    spacing: 10
+    color_space: srgb
+    back_color: 0x545554
+    hilited_candidate_back_color: 0xE3E3E3
+    label_color: 0xBBBBBB
+    hilited_candidate_label_color: 0x4C4C4C
+    candidate_text_color: 0xEEEEEE
+    hilited_candidate_text_color: 0x000000
+    comment_text_color: 0x808080
+    hilited_comment_text_color: 0x808080
+    text_color: 0x808080
+    hilited_text_color: 0xEEEEEE
+
+  native:
+    name: "系統原生配色"

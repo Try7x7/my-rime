@@ -1,0 +1,23 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 个人专属自定义词库（预留占位文件）
+#
+# 使用说明：
+# 1. 本文件已默认在 rime_ice.dict.yaml 中挂载（cn_dicts_cell/custom_dict_personal）；
+# 2. 您可以直接在此文件末尾添加个人的高频词条、专业术语或专属名称；
+# 3. 词条格式：词条<Tab>拼音（全拼，空格分隔）<Tab>权重（可选，如 1000~10000）
+# 4. 示例：
+#    自定义词	zi ding yi ci	5000
+#    我的项目	wo de xiang mu	8000
+# 5. 修改保存后，在系统托盘右键小狼毫图标点击「重新部署」（或 Ctrl+Alt+~）即可生效。
+#
+
+---
+name: custom_dict_personal
+version: "2026.11.02"
+sort: by_weight
+use_preset_vocabulary: false
+...
+
+

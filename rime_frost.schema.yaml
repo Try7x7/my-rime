@@ -1,0 +1,306 @@
+# Rime schema
+# encoding: utf-8
+
+
+# 方案说明
+schema:
+  schema_id: rime_frost
+  name: 白霜拼音
+  version: "2024-02-25"
+  author:
+    - Dvel
+    - gaboolic
+  description: |
+    白霜拼音（全拼方案）
+    https://github.com/gaboolic/rime-frost
+  dependencies:
+    - melt_eng        # 英文输入，作为次翻译器挂载到拼音方案
+    - rime_frost_aux  # 墨奇辅助码查字
+
+
+# 开关
+switches:
+  - name: ascii_mode
+    states: [ 中文, 英文 ]
+  - name: traditionalization
+    states: [ 简体, 繁体 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: ascii_punct  # 中英标点
+    states: [ 。，, ．， ]
+  - name: emoji
+    states: [ 💀, 😄 ]
+
+
+# 输入引擎
+engine:
+  processors:
+    - lua_processor@*select_character          # 以词定字
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator@frost_aux       # ` 键墨奇单字辅助码查字
+    - script_translator
+    - lua_translator@*date_translator    # 时间、日期、星期
+    - table_translator@custom_phrase    # 自定义短语 custom_phrase.txt
+    - table_translator@melt_eng         # 英文输入
+    - table_translator@cn_en            # 中英混合词汇
+  filters:
+    - lua_filter@*corrector                          # 错音错字提示
+    - lua_filter@*autocap_filter                     # 英文自动大写
+    - lua_filter@*long_word_filter                   # 长词优先
+    - lua_filter@*reduce_english_filter              # 降低部分英语单词在候选项的位置
+    - lua_filter@*aux_lookup_filter                  # ` 键句中墨奇辅助码滤镜
+    - simplifier@emoji                              # Emoji
+    - lua_filter@*reduce_emoji_filter               # 将 Emoji 降频到第 6 位（第二页首位）之后显示
+    - simplifier@traditionalize                     # 简繁切换
+    - lua_filter@*date_translator                   # 固定在第 5 位显示日期/时间/星期（放在 Emoji 之后）
+    # - lua_filter@*debuger                         # 开发者调试器（取消注释可查看候选词原始编码）
+    - uniquifier                                    # 去重
+
+
+# 八股文语法语言模型（zh-moqi.gram）
+grammar:
+  language: zh-moqi
+  collocation_max_length: 5
+  collocation_min_length: 2
+  non_collocation_penalty: -4
+
+
+# Lua 配置: 日期、时间、星期、ISO 8601、时间戳的触发关键字
+date_translator:
+  date: rq       # 日期： 2022-11-29
+  time: sj       # 时间： 18:13
+  week: xq       # 星期： 星期二
+  datetime: dt   # ISO 8601： 2022-11-29T18:13:11+08:00
+  timestamp: ts  # 时间戳： 1669716794
+  datezh: rqzh   # 中文日期
+  dateen: rqen   # 英文日期
+  idx: 5         # 固定插入到第 5 个位置
+
+
+# Lua 配置: 降低 Emoji 在候选项的位置（6 代表第二页第 1 位，即第 6 位之后开始显示）
+reduce_emoji_filter:
+  idx: 6
+
+
+# Lua 配置: 长词优先
+long_word_filter:
+  count: 2
+  idx: 4
+
+
+# Lua 配置: 降低部分英语单词在候选项的位置
+reduce_english_filter:
+  mode: custom  # all | custom | none
+  idx: 2        # 降低到第 idx 个位置
+  words: [
+    aid, ann,
+    bail, bait, bam, band, bans, bat, bay, bend, bent, benz, bib, bid, bien, biz, boc, bop, bos, bud, buf, bus, bach, bench, bush, bog,
+    cab, cad, cain, cam, cans, cap, cef, chad, chan, chap, chef, cher, chew, chic, chime, chin, chip, chit, coup, cum, cunt, cur, couch,
+    dab, dag, dal, dam, dent, dew, dial, diet, dim, din, dip, dis, dit, doug, dub, dug, dunn, don,
+    fab, fax, fob, fog, foul, fur, fend,
+    gag, gail, gain, gal, gam, gaol, ged, gel, ger, guam, gus, gut,
+    hail, ham, hank, hans, hat, hay, heil, heir, hem, hep, hex, hud, hum, hung, hunk, hut, hush,
+    jim, jug,
+    kat,
+    lab, lad, lag, laid, lam, lamp, land, lane, lans, lard, lars, lat, laud, lay, led, leg, lend, lens, leod, let, liam, lied, lien, lies, lim, limb, lin, lind, line, ling, link, linn, lip, lit, liz, lob, lobe, lodi, log, lona, lone, loon, loud, lung, lux, lys, leaf, lush,
+    mac, mach, mad, mag, maid, mail, maim, main, man, mand, mane, mang, mani, mans, marc, mark, mars, mas, mash, mast, mat, mau, maul, max, may, mead, mel, mend, meng, menu, mia, mic, mick, mil, miles, mind, mine, mini, mis, mob, moc, mode, modt, mold, moly, mons, mood, moot, moss, mot, moth, mud, mug, muir, muns, mus, muse, mush,
+    nab, nail, net, new, nib, nip, nod, nomad, norms, nos, numb,
+    pack, paid, pan, pans, pant, past, pat, paw, pax, pens, pets, pew, pin, pins, pint, pis, pit, pix, pod, poke, pol, pond, post, pot, pow, pub, pum, pun, punk, puns, pup, push,
+    rad, raid, ram, rand, rang, rant, rash, rat, red, rem, rend, rent, resin, ret, rex, rib, rid, ride, rim, rind, ripe, rod, roe, rood, root, roth, rout, row, rub, rue, rug, rum, rund, rung, runs, runt, rust, rut,
+    sac, sad, said, sail, sam, sand, sans, sap, saw, say, scam, scot, sec, semi, sent, sew, sex, sham, shed, shin, ship, shot, sick, sics, silk, sim, sins, sip, sir, sis, sit, six, slim, slum, son, sons, sou, sour, sow, soy, spam, sub, sue, suit, sum, sums, sun, sung, sunk, suns, sup, surf,
+    tab, tad, tail, tam, tang, tank, tans, tap, tar, tay, ted, teed, ter, tex, tib, tid, tim, tin, tins, tip, tips, tire, tis, tit, toad, tob, toc, tod, toe, tom, tomb, ton, tons, took, top, tops, toss, tow, toy, tram, trap, tub, tuck, tug, tum, tune, tutor,
+    vail, vain, van, vans, vent, verb, vets, via, vials, vibes, vil, vim, vine, visas, volt,
+    wab, wad, wad, wadi, wads, wage, wags, wan, wand, want, ward, wash, wasp, wat, watt, wax, way, ways, weld, wen, wend, went, wet, wets, wick, wide, wild, wile, wind, wine, wing, wink, wins, wire, wit, with, wive, wok, wolf, won, wond, wont, wood, wool, wop, wow,
+    yad, yam, yan, yang, yank, yap, yarn, yaw, yawn, yean, year, yegg, yell, yens, yew, yids, yin, yip, yips, yird, ylem, yobs, yock, yodh, yods, yoga, yogh, yogi, yoke, yolk, yond, yoni, yore, york, your, yowl, yows, yuan, yuga, yuks, yule, yurt,
+    zero, zig, zinc, zip,
+  ]
+
+
+# 主翻译器，拼音
+translator:
+  dictionary: rime_ice          # 共享白霜增强后的中文主词库
+  grammar_penalty: -4           # 八股文语法模型惩罚值
+  contextual_suggestions: true  # 上下文智能联想建议
+  enable_word_completion: true  # 大于 4 音节的词条自动补全
+  prism: rime_frost             # 全拼棱镜索引
+  spelling_hints: 8             # corrector.lua 错音错字提示
+  always_show_comments: true
+  initial_quality: 1.2          # 拼音权重高于英文
+  comment_format:
+    - xform/^/［/
+    - xform/$/］/
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+
+
+# 次翻译器，英文
+melt_eng:
+  dictionary: melt_eng
+  enable_sentence: false
+  enable_user_dict: false
+  initial_quality: 1.1
+  comment_format:
+    - xform/.*//
+
+
+# 中英混合词汇
+cn_en:
+  dictionary: ""
+  user_dict: en_dicts/cn_en
+  db_class: stabledb
+  enable_completion: true
+  enable_sentence: false
+  initial_quality: 0.5
+  comment_format:
+    - xform/^.+$//
+
+
+# 自定义短语
+custom_phrase:
+  dictionary: ""
+  user_dict: custom_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 99
+
+
+# Emoji
+emoji:
+  option_name: emoji
+  opencc_config: emoji.json
+  inherit_comment: false
+
+
+# 简繁切换
+traditionalize:
+  option_name: traditionalization
+  opencc_config: s2t.json
+  tips: none
+  tags: [ abc ]
+
+
+# 标点符号
+punctuator:
+  __include: default:/punctuator
+  full_shape:
+    __include: default:/punctuator/full_shape
+  half_shape:
+    __include: default:/punctuator/half_shape
+  symbols:
+    __include: symbols_v:/symbols
+
+
+# 处理符合特定规则的输入码
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^/([0-9]|10|[A-Za-z]+)$"
+
+
+# 快捷键
+key_binder:
+  import_preset: default
+  search: "`"             # 墨奇辅码引导符
+
+
+# 按键操作行为
+editor:
+  bindings:
+    space: confirm
+    Return: commit_raw_input
+    Control+Return: commit_script_text
+    Control+Shift+Return: commit_comment
+    BackSpace: revert
+    Delete: delete
+    Control+BackSpace: back_syllable
+    Control+Delete: delete_candidate
+    Escape: cancel
+
+
+# 拼写设定
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA;`
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  delimiter: " '"
+  algebra:
+    ### 超级简拼
+    - erase/^hm$/
+    - erase/^m$/
+    - erase/^n$/
+    - erase/^ng$/
+    - abbrev/^([a-z]).+$/$1/
+    - abbrev/^([zcs]h).+$/$1/
+
+    ### v u 转换
+    - derive/^([nl])ve$/$1ue/
+    - derive/^([jqxy])u/$1v/
+    - derive/^([nl])ue$/$1ve/
+    - derive/^([jqxy])v/$1u/
+
+    ### 自动纠错
+    - derive/([zcs])h(a|e|i|u|ai|ei|an|en|ou|uo|ua|un|ui|uan|uai|uang|ang|eng|ong)$/h$1$2/
+    - derive/([zcs])h([aeiu])$/$1$2h/
+    - derive/^([wghk])ai$/$1ia/
+    - derive/([wfghkz])ei$/$1ie/
+    - derive/([jqx])ie$/$1ei/
+    - derive/([rtypsdghklzcbnm])ao$/$1oa/
+    - derive/([ypfm])ou$/$1uo/
+    - derive/([wrtypsdfghklzcbnm])ang$/$1nag/
+    - derive/([wrtypsdfghklzcbnm])ang$/$1agn/
+    - derive/([wrtpsdfghklzcbnm])eng$/$1neg/
+    - derive/([wrtpsdfghklzcbnm])eng$/$1egn/
+    - derive/([qtypdjlxbnm])ing$/$1nig/
+    - derive/([qtypdjlxbnm])ing$/$1ign/
+    - derive/([rtysdghklzcn])ong$/$1nog/
+    - derive/([rtysdghklzcn])ong$/$1ogn/
+    - derive/([qtpdjlxbnm])iao$/$1ioa/
+    - derive/([qtpdjlxbnm])iao$/$1oia/
+    - derive/([rtsghkzc])ui$/$1iu/
+    - derive/([qjlxnm])iu$/$1ui/
+    - derive/([qjlxn])iang$/$1aing/
+    - derive/([qjlxn])iang$/$1inag/
+    - derive/([g|k|h|zh|sh])ua$/$1au/
+    - derive/([g|h|k|zh|ch|sh])uai$/$1aui/
+    - derive/([qrtysdghjklzxcn])uan$/$1aun/
+    - derive/([nlyjqx])ue$/$1eu/
+    - derive/([g|h|k|zh|ch|sh])uang$/$1aung/
+    - derive/([g|h|k|zh|ch|sh])uang$/$1uagn/
+    - derive/([g|h|k|zh|ch|sh])uang$/$1unag/
+    - derive/([g|h|k|zh|ch|sh])uang$/$1augn/
+    - derive/([jqx])iong$/$1inog/
+    - derive/([jqx])iong$/$1oing/
+    - derive/([jqx])iong$/$1iogn/
+    - derive/([jqx])iong$/$1oign/
+    - derive/([rtsdghkzc])o(u|ng)$/$1o/
+    - derive/(.+)ong$/$1on/
+    - derive/([tl])eng$/$1en/
+    - derive/([qwrtypsdfghjklzxcbnm])([aeio])ng$/$1ng/
+
+
+# 墨奇单字辅助码查字
+frost_aux:
+  dictionary: rime_frost_aux
+  enable_sentence: false
+  enable_completion: false
+  enable_user_dict: false
+  initial_quality: 1000
+  spelling_hints: 0
+

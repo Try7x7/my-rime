@@ -1,0 +1,13 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: shuangpin_jian
+  name: 双拼通用声母简码
+  version: "2026-03-01"
+
+translator:
+  dictionary: shuangpin_jian
+  enable_sentence: false
+  enable_completion: false
+  enable_user_dict: false

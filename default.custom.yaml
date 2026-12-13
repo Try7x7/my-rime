@@ -1,0 +1,7 @@
+# 全局自定义补丁（用于覆盖 default.yaml 中的按键、选单或方案列表）
+# 提示：界面样式（如横排/竖排、行内预编辑）已统一收敛至各平台前端配置：
+#   - Windows (小狼毫): weasel.yaml / weasel.custom.yaml
+#   - macOS (鼠须管):   squirrel.yaml / squirrel.custom.yaml
+#   - Linux (IBus-Rime): ibus_rime.yaml / ibus_rime.custom.yaml
+
+patch: {}

@@ -1,0 +1,8 @@
+# Linux (IBus-Rime) 自定义补丁
+patch:
+  # 候选框排列方式：false 为竖排，true 为横排（当前已默认设为 false 经典竖排）
+  "style/horizontal": false
+
+  # 行内预编辑：true 为将预编辑拼音字符内嵌到应用软件输入框光标处
+  "style/inline_preedit": true
+  # "style/inline_preedit": false # 如需恢复候选框顶部显示编码，可取消此行注释

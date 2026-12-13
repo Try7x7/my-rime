@@ -1,0 +1,15 @@
+# Rime dictionary
+# encoding: utf-8
+# 双拼通用声母简码词库（兼容微软双拼、自然码、小鹤双拼、搜狗双拼等）
+
+---
+name: shuangpin_jian
+version: "2026-03-01"
+sort: by_weight
+use_preset_vocabulary: false
+import_tables:
+  - cn_dicts_common/jian
+  - cn_dicts_common/4jian_no_conflict
+  - cn_dicts_common/chengyu
+  - cn_dicts_common/changcijian
+...

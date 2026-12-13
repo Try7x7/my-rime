@@ -1,0 +1,14 @@
+# Rime table
+#@/db_name	custom_phrase
+#@/db_type	tabledb
+#@/rime_version	1.13.1
+#@/tick	0
+#
+# 个人自定义短语（双拼预留占位文件）
+#
+# 使用说明：
+# 1. 本方案已默认在 double_pinyin_mspy.schema.yaml 中挂载（table_translator@custom_phrase）；
+# 2. 格式：文字<Tab>编码<Tab>权重（可选，通常为 1~10）
+# 3. 示例（取消注释即可生效）：
+# 快捷短语	kj	1
+# 微软双拼	wrup	1

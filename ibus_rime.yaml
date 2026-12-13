@@ -1,0 +1,20 @@
+# IBus-Rime settings (Linux IBus-Rime 前端配置)
+# encoding: utf-8
+#
+# 官方规范文件名为 ibus_rime.yaml（放置于 ~/.config/ibus/rime/）
+# 与 Windows (weasel.yaml) / macOS (squirrel.yaml) 保持一致的交互体验：
+# - 竖排候选词列表 (horizontal: false)
+# - 开启行内预编辑 (inline_preedit: true)
+# 注：如在 Linux 下使用 Fcitx5-Rime (~/.local/share/fcitx5/rime)，
+#     横竖排与行内预编辑可在 Fcitx5 图形配置界面中设置。
+
+config_version: '2026-01-31'
+
+style:
+  # 候选词排列：false 为竖排，true 为横排
+  horizontal: false
+  # 是否开启行内预编辑：true (内嵌在输入光标处) | false (显示在候选框上方)
+  inline_preedit: true
+  # 预编辑样式：composition (显示拼音编码) | preview (显示首选候选词)
+  preedit_style: composition
+  cursor_type: insert
